@@ -82,3 +82,26 @@ def registrar_prestamo():
     print(f"Equipo: {nombre_equipo}")
     print(f"Usuario: {usuario}")
     print(f"Fecha: {fecha}")
+
+# Función para devolver un equipo
+def devolver_equipo():
+    print("\n DEVOLVER EQUIPO")
+
+    # Solicitar el nombre exacto del equipo
+    nombre_equipo = input("Ingrese el nombre exacto del equipo: ")
+
+    # Verificar que el equipo exista
+    if nombre_equipo not in equipos:
+        print("Error: el equipo no existe en el inventario.")
+        return
+
+    # Verificar que el equipo esté actualmente prestado
+    if equipos[nombre_equipo]["disponible"]:
+        print("Error: el equipo ya se encuentra disponible.")
+        return
+
+    # Cambiar el estado del equipo a disponible
+    equipos[nombre_equipo]["disponible"] = True
+
+    # Mostrar confirmación
+    print(f"\nEl equipo '{nombre_equipo}' ha sido devuelto correctamente.")
