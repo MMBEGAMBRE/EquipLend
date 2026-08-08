@@ -105,3 +105,24 @@ def devolver_equipo():
 
     # Mostrar confirmación
     print(f"\nEl equipo '{nombre_equipo}' ha sido devuelto correctamente.")
+
+    # Función para mostrar el historial completo de préstamos
+def ver_historial():
+    print("\n HISTORIAL DE PRÉSTAMOS")
+
+    # Recorrer todos los equipos del inventario
+    for nombre, informacion in equipos.items():
+        print(f"\nEquipo: {nombre}")
+
+        # Verificar si el equipo tiene préstamos registrados
+        if informacion["prestamos"]:
+            for usuario, fecha in informacion["prestamos"]:
+                print(f"  Usuario: {usuario}")
+                print(f"  Fecha: {fecha}")
+        else:
+            print("  Sin préstamos registrados.")
+
+
+
+
+  
