@@ -1,3 +1,4 @@
+from datetime import datetime
 # SISTEMA DE PRÉSTAMOS DE EQUIPOS
 
 
@@ -36,4 +37,48 @@ def mostrar_equipos():
         print(f"Equipo: {nombre}")
         print(f"Estado: {estado}")
 
+# Función para registrar un nuevo préstamo
+def registrar_prestamo():
+    print("\n REGISTRAR PRÉSTAMO")
 
+    # Mostrar los equipos antes de solicitar el préstamo
+    mostrar_equipos()
+
+    # Solicitar el nombre exacto del equipo
+    nombre_equipo = input("\nIngrese el nombre exacto del equipo: ")
+
+    # Verificar que el equipo exista
+    if nombre_equipo not in equipos:
+        print("Error: el equipo no existe en el inventario.")
+        return
+
+    # Verificar que el equipo esté disponible
+    if not equipos[nombre_equipo]["disponible"]:
+        print("Error: el equipo se encuentra actualmente prestado.")
+        return
+
+    # Solicitar el nombre del usuario
+    usuario = input("Ingrese el nombre del usuario: ")
+
+    # Validar que se haya ingresado un usuario
+    if not usuario:
+        print("Error: el nombre del usuario no puede estar vacío.")
+        return
+
+    # Obtener la fecha actual
+    fecha = datetime.now().strftime("%d/%m/%Y")
+
+    # Crear la tupla con los datos del préstamo
+    prestamo = (usuario, fecha)
+
+    # Agregar la tupla a la lista de préstamos
+    equipos[nombre_equipo]["prestamos"].append(prestamo)
+
+    # Cambiar el estado del equipo a prestado
+    equipos[nombre_equipo]["disponible"] = False
+
+    # Mostrar confirmación
+    print("\nPréstamo registrado correctamente.")
+    print(f"Equipo: {nombre_equipo}")
+    print(f"Usuario: {usuario}")
+    print(f"Fecha: {fecha}")
