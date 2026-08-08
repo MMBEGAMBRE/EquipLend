@@ -122,7 +122,34 @@ def ver_historial():
         else:
             print("  Sin préstamos registrados.")
 
+# Función para agregar un nuevo equipo al inventario
+def agregar_equipo():
+    print("\n AGREGAR EQUIPO")
+
+    # Solicitar el nombre del nuevo equipo
+    nombre_equipo = input("Ingrese el nombre del nuevo equipo: ").strip()
+
+    # Validar que el nombre no esté vacío
+    if not nombre_equipo:
+        print("Error: el nombre del equipo no puede estar vacío.")
+        return
+
+    # Verificar que el equipo no exista en el inventario
+    if nombre_equipo in equipos:
+        print("Error: el equipo ya existe en el inventario.")
+        return
+
+    # Agregar el nuevo equipo al diccionario
+    equipos[nombre_equipo] = {
+        "disponible": True,
+        "prestamos": []
+    }
+
+    # Mostrar confirmación
+    print(f"\nEl equipo '{nombre_equipo}' ha sido agregado correctamente.")
 
 
 
   
+
+
